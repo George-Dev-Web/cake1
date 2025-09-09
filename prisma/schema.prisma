@@ -15,8 +15,21 @@ datasource db {
   url      = env("DATABASE_URL")
 }
 
-model User {
-  id    Int     @id @default(autoincrement())
-  name  String
-  email String  @unique
+model Cake {
+  id          Int      @id @default(autoincrement())
+  name        String
+  description String?
+  price       Int
+  available   Boolean  @default(true)
+  createdAt   DateTime @default(now())
+  orders      Order[]
+}
+
+model Order {
+  id        Int      @id @default(autoincrement())
+  customer  String
+  cakeId    Int
+  status    String   @default("pending")
+  createdAt DateTime @default(now())
+  cake      Cake     @relation(fields: [cakeId], references: [id])
 }
